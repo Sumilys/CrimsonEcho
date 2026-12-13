@@ -402,21 +402,26 @@ public class EchoSelectionUI : MonoBehaviour
             new Color(0.85f, 0.85f, 0.85f)
         );
 
+        // 增大描述区域，减少文字过度缩小
         SetAnchorArea(
             description.rectTransform,
-            new Vector2(0.07f, 0.13f),
-            new Vector2(0.93f, 0.32f)
+            new Vector2(0.055f, 0.13f),
+            new Vector2(0.945f, 0.32f)
         );
 
-        description.fontSizeMin = 13f;
+        description.fontSizeMin = 14f;
 
         // 按钮装饰；整张卡仍可点击
         RectTransform selectFrame = CreatePanel("SelectFrame", inner,
             new Vector2(0.1f, 0.035f), new Vector2(0.9f, 0.12f),
             new Color32(152, 125, 93, 255));
-        RectTransform selectFill = CreatePanel("SelectBackground",
-            selectFrame, Vector2.zero, Vector2.one,
-            new Color32(54, 40, 42, 255));
+        RectTransform selectFill = CreatePanel(
+            "SelectBackground",
+            selectFrame,
+            Vector2.zero,
+            Vector2.one,
+            new Color32(107, 49, 56, 255)
+        );
         selectFill.offsetMin = new Vector2(2f, 2f);
         selectFill.offsetMax = new Vector2(-2f, -2f);
 

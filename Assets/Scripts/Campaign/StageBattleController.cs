@@ -539,22 +539,22 @@ public class StageBattleController : MonoBehaviour
     private Font hudFont;
 
     private static readonly Color hudBackground =
-        new Color32(25, 25, 27, 235);
+    new Color32(19, 19, 21, 238);
 
     private static readonly Color hudGold =
-        new Color32(164, 138, 105, 255);
+        new Color32(192, 164, 119, 255);
 
     private static readonly Color hudText =
-        new Color32(214, 195, 161, 255);
+        new Color32(224, 213, 194, 255);
 
     private static readonly Color hudCrimson =
-        new Color32(102, 50, 56, 255);
+        new Color32(107, 49, 56, 255);
 
     private static readonly Color hudGreen =
         new Color32(139, 166, 126, 255);
 
     private static readonly Color hudMuted =
-        new Color32(119, 115, 108, 255);
+        new Color32(128, 124, 119, 255);
 
 
     // 绘制纯色UI区域
@@ -577,50 +577,9 @@ public class StageBattleController : MonoBehaviour
 
 
     // 绘制统一的古铜色边框
-    private void DrawHUDBorder(
-        Rect rect,
-        Color color
-    )
+    private void DrawHUDBorder(Rect rect, Color color)
     {
-        DrawHUDRect(
-            new Rect(
-                rect.x,
-                rect.y,
-                rect.width,
-                1.5f
-            ),
-            color
-        );
-
-        DrawHUDRect(
-            new Rect(
-                rect.x,
-                rect.yMax - 1.5f,
-                rect.width,
-                1.5f
-            ),
-            color
-        );
-
-        DrawHUDRect(
-            new Rect(
-                rect.x,
-                rect.y,
-                1.5f,
-                rect.height
-            ),
-            color
-        );
-
-        DrawHUDRect(
-            new Rect(
-                rect.xMax - 1.5f,
-                rect.y,
-                1.5f,
-                rect.height
-            ),
-            color
-        );
+        CrimsonUITheme.DrawFrame(rect, color);
     }
 
 
@@ -841,6 +800,10 @@ public class StageBattleController : MonoBehaviour
 
         GUIStyle titleStyle =
             new GUIStyle(GUI.skin.label);
+        if (hudFont != null)
+        {
+            titleStyle.font = hudFont;
+        }
 
         titleStyle.fontSize = 34;
         titleStyle.fontStyle = FontStyle.Bold;
@@ -849,6 +812,10 @@ public class StageBattleController : MonoBehaviour
 
         GUIStyle textStyle =
             new GUIStyle(GUI.skin.label);
+        if (hudFont != null)
+        {
+            textStyle.font = hudFont;
+        }
 
         textStyle.fontSize = 18;
         textStyle.alignment =
@@ -1386,19 +1353,18 @@ public class StageBattleController : MonoBehaviour
         Color background,
         Color border)
     {
-        DrawResultRect(rect, border);
-
+        // 绘制面板底色
         DrawResultRect(
-            new Rect(
-                rect.x + 2,
-                rect.y + 2,
-                rect.width - 4,
-                rect.height - 4
-            ),
+            rect,
             background
         );
-    }
 
+        // 使用统一的像素金属边框
+        CrimsonUITheme.DrawFrame(
+            rect,
+            border
+        );
+    }
 
     // 绘制统一风格的结算文字
     private void DrawResultLabel(
@@ -1411,6 +1377,12 @@ public class StageBattleController : MonoBehaviour
         GUIStyle style =
             new GUIStyle(GUI.skin.label);
 
+        // 使用已经绑定的HUD像素字体
+        if (hudFont != null)
+        {
+            style.font = hudFont;
+        }
+
         style.fontSize = fontSize;
 
         style.alignment =
@@ -1422,7 +1394,11 @@ public class StageBattleController : MonoBehaviour
 
         style.normal.textColor = color;
 
-        GUI.Label(rect, content, style);
+        GUI.Label(
+            rect,
+            content,
+            style
+        );
     }
 
 
@@ -1471,72 +1447,55 @@ public class StageBattleController : MonoBehaviour
 
     // 绘制结算按钮及交互状态
     private bool DrawResultButton(
-        Rect rect,
-        string content,
-        bool primary,
-        bool interactable)
+    Rect rect,
+    string content,
+    bool primary,
+    bool interactable)
     {
-        Color border =
-            new Color32(152, 125, 93, 255);
-
-        Color background = primary
-            ? new Color32(97, 47, 52, 255)
-            : new Color32(36, 34, 35, 255);
-
-        Color textColor =
-            new Color32(214, 195, 161, 255);
-
-        bool hovered =
-            rect.Contains(Event.current.mousePosition);
-
-        // 禁用状态
-        if (!interactable)
-        {
-            background =
-                new Color32(34, 34, 35, 255);
-
-            border =
-                new Color32(70, 67, 63, 255);
-
-            textColor =
-                new Color32(112, 108, 102, 255);
-        }
-        // 鼠标悬停反馈
-        else if (hovered)
-        {
-            background = primary
-                ? new Color32(125, 58, 63, 255)
-                : new Color32(57, 49, 42, 255);
-        }
-
-        DrawResultFrame(
-            rect,
-            background,
-            border
-        );
-
-        DrawResultLabel(
-            rect,
-            content,
-            18,
-            textColor,
-            true
-        );
-
         bool oldEnabled = GUI.enabled;
 
-        GUI.enabled =
+        bool active =
             oldEnabled && interactable;
+
+        bool hover =
+            active &&
+            rect.Contains(
+                Event.current.mousePosition
+            );
+
+        bool pressed =
+            hover &&
+            GUIUtility.hotControl != 0;
+
+        // 使用与主菜单一致的按钮样式
+        CrimsonUITheme.DrawButton(
+            rect,
+            active,
+            hover,
+            pressed,
+            primary
+        );
+
+        GUI.enabled = active;
 
         bool clicked = GUI.Button(
             rect,
-            "",
+            GUIContent.none,
             GUIStyle.none
         );
 
         GUI.enabled = oldEnabled;
 
-        return clicked;
+        // 显示按钮文字
+        DrawResultLabel(
+            rect,
+            content,
+            18,
+            active ? hudText : hudMuted,
+            true
+        );
+
+        return active && clicked;
     }
 
     // 开发阶段快速测试失败结算

@@ -137,11 +137,11 @@ GameObject:
   - component: {fileID: 7890337917718185552}
   - component: {fileID: 3994796663693744327}
   - component: {fileID: -4571246593855939517}
-  - component: {fileID: 1590897409219712911}
   - component: {fileID: 4367180199668824183}
   - component: {fileID: 2258543508430285163}
   - component: {fileID: 5208947044325549094}
   - component: {fileID: -8863008084943692950}
+  - component: {fileID: 5138250004547871446}
   m_Layer: 6
   m_Name: Goblin
   m_TagString: Untagged
@@ -311,6 +311,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7f953625e41ef04a9887da37b401fba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  behaviorType: 0
+  preferredRangeFraction: 0.8
+  retreatTriggerDistance: 1.5
+  retreatDuration: 0.55
+  retreatCooldown: 3
+  retreatSpeedMultiplier: 0.85
+  showTacticalDebug: 1
+  debugIsRetreating: 0
+  debugRetreatCooldown: 0
+  debugPlayerDistance: 0
   moveSpeed: 2.8
   detectionRange: 12
   stoppingDistance: 0.95
@@ -319,6 +329,12 @@ MonoBehaviour:
   waypointTolerance: 0.08
   positionSpacing: 0.2
   positionSamples: 16
+  crowdInfluenceRadius: 0.6
+  crowdAvoidanceWeight: 4
+  reservationAvoidanceWeight: 2
+  positionRetentionBonus: 0.6
+  blockedRepathTime: 0.4
+  minimumProgress: 0.05
   collisionSkin: 0.12
   avoidanceLookAhead: 0.3
   showPath: 1
@@ -341,38 +357,6 @@ MonoBehaviour:
   hitColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.2
   spriteRenderer: {fileID: 0}
---- !u!114 &1590897409219712911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3037126820387440084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4e873a23d5ca474da52f185f6475b95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
-  attackType: 0
-  projectilePrefab: {fileID: 0}
-  projectileSpeed: 10
-  projectileMaxDistance: 12
-  projectileSpawnOffset: 0.15
-  projectileTargetLayer:
-    serializedVersion: 2
-    m_Bits: 1
-  projectileWarningAngle: 6
-  areaRadius: 1.6
-  areaObstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  attackDamage: 18
-  attackRange: 1.2
-  attackAngle: 100
-  windupDuration: 0.45
-  recoveryDuration: 0.85
-  attackWarning: {fileID: 714162513317237749}
-  warningColor: {r: 1, g: 0.75, b: 0.2, a: 1}
 --- !u!114 &4367180199668824183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437,6 +421,38 @@ MonoBehaviour:
   separationRadius: 1.1
   separationStrength: 1.2
   maxSteeringAngle: 65
+--- !u!114 &5138250004547871446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3037126820387440084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4e873a23d5ca474da52f185f6475b95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  attackType: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 10
+  projectileMaxDistance: 12
+  projectileSpawnOffset: 0.15
+  projectileTargetLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  projectileWarningAngle: 6
+  areaRadius: 1.6
+  areaObstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  attackDamage: 18
+  attackRange: 1.2
+  attackAngle: 100
+  windupDuration: 0.35
+  recoveryDuration: 0.85
+  attackWarning: {fileID: 714162513317237749}
+  warningColor: {r: 1, g: 0.75, b: 0.2, a: 1}
 --- !u!1 &3824342294264122246
 GameObject:
   m_ObjectHideFlags: 0

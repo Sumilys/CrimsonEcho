@@ -286,6 +286,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
   backgroundImage: {fileID: 2800000, guid: b226a3643ad9a5641adfb20c018c10fc, type: 3}
+  pixelFont: {fileID: 12800000, guid: 6c6b6e961a42b134a83222a44c700c8f, type: 3}
 --- !u!4 &1365681993
 Transform:
   m_ObjectHideFlags: 0

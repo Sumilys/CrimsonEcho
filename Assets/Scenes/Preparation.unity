@@ -290,15 +290,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d33f2f02506a2b3489d6700ff4dbd3b7, type: 2}
   - {fileID: 11400000, guid: fe76031c55cd79a4bad6e545b8d80127, type: 2}
   - {fileID: 11400000, guid: d298e283b8c907e439084a53224af717, type: 2}
-  pixelFont: {fileID: 0}
+  pixelFont: {fileID: 12800000, guid: 6c6b6e961a42b134a83222a44c700c8f, type: 3}
   panelFrame: {fileID: 0}
   buttonFrame: {fileID: 0}
   lockedIcon: {fileID: 3085807382382235901, guid: 2c7df5a95cf86e941bebfb72c046bdea, type: 3}
   warriorPortrait: {fileID: 2800000, guid: b7dc8f344b9cb5347a555c2bb0138eae, type: 3}
   archerPortrait: {fileID: 2800000, guid: 6cf43eff3c35cde4fa4ddf11c3dea3fc, type: 3}
   magePortrait: {fileID: 2800000, guid: 0a57191bdd083b845b733cce4955548d, type: 3}
-  stageArtworks: []
-  echoArtworks: []
+  stageArtworks:
+  - stage: {fileID: 11400000, guid: e2a689731ad9c2e4f83e7160a2084161, type: 2}
+    image: {fileID: 2800000, guid: 445ba2b102ec63f4ab532cb37ab90f98, type: 3}
+  echoArtworks:
+  - echoId: 
+    icon: {fileID: 2800000, guid: 445ba2b102ec63f4ab532cb37ab90f98, type: 3}
+    effectDescription: 
+  - echoId: 
+    icon: {fileID: 2800000, guid: b7cac10d54576dc4eb706c152e47a6a6, type: 3}
+    effectDescription: 
+  - echoId: 
+    icon: {fileID: 2800000, guid: 5e3be27be5f8ab74ebc775f065a27850, type: 3}
+    effectDescription: 
 --- !u!4 &1952600962
 Transform:
   m_ObjectHideFlags: 0

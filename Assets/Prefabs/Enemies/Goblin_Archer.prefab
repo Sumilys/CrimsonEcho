@@ -148,6 +148,34 @@ PrefabInstance:
       propertyPath: retreatTriggerDistance
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackRange
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackDamage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: windupDuration
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 3340153344699068936, guid: 33ae323223047014abd6530babb3b88d, type: 3}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: recoveryDuration
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: projectileMaxDistance
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7327987640648847132, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -174,12 +174,25 @@ public class MainMenuUI : MonoBehaviour
     [Header("Menu Appearance")]
     [SerializeField] private Texture2D backgroundImage;
 
-    private static readonly Color Background = new Color32(16, 16, 22, 255);
-    private static readonly Color Panel = new Color32(29, 27, 35, 255);
-    private static readonly Color Gold = new Color32(199, 166, 117, 255);
-    private static readonly Color Crimson = new Color32(120, 49, 63, 255);
-    private static readonly Color Ink = new Color32(229, 223, 213, 255);
-    private static readonly Color Muted = new Color32(147, 141, 146, 255);
+    private static readonly Color Background =
+    new Color32(19, 19, 21, 255);
+
+    private static readonly Color Panel =
+        new Color32(29, 28, 30, 255);
+
+    private static readonly Color Gold =
+        new Color32(192, 164, 119, 255);
+
+    private static readonly Color Crimson =
+        new Color32(107, 49, 56, 255);
+
+    private static readonly Color Ink =
+        new Color32(224, 213, 194, 255);
+
+    private static readonly Color Muted =
+        new Color32(128, 124, 119, 255);
+    [SerializeField]
+    private Font pixelFont;
 
     private GUIStyle labelStyle;
     private GUIStyle menuButtonStyle;
@@ -212,8 +225,16 @@ public class MainMenuUI : MonoBehaviour
             if (labelStyle == null)
             {
                 labelStyle = new GUIStyle(GUI.skin.label);
+                if (pixelFont != null)
+                {
+                    labelStyle.font = pixelFont;
+                }
                 labelStyle.clipping = TextClipping.Clip;
                 menuButtonStyle = new GUIStyle(GUIStyle.none);
+                if (pixelFont != null)
+                {
+                    menuButtonStyle.font = pixelFont;
+                }
                 menuButtonStyle.alignment = TextAnchor.MiddleCenter;
                 menuButtonStyle.fontSize = 20;
                 menuButtonStyle.fontStyle = FontStyle.Bold;
@@ -280,25 +301,53 @@ public class MainMenuUI : MonoBehaviour
     }
 
     // 保留 IMGUI 按钮的原有点击行为，仅自定义外观
-    private bool MenuButton(Rect rect, string caption, bool available,
-        bool selected = false)
+    private bool MenuButton(
+    Rect rect,
+    string caption,
+    bool available,
+    bool selected = false)
     {
-        bool enabled = available && !isTransitioning;
-        bool hover = enabled && rect.Contains(Event.current.mousePosition);
-        Fill(rect, selected || hover ? Crimson : Panel);
-        Fill(new Rect(rect.x, rect.y, 3, rect.height),
-            enabled ? Gold : Muted);
-        Fill(new Rect(rect.x, rect.yMax - 1, rect.width, 1),
-            new Color(Gold.r, Gold.g, Gold.b, 0.35f));
+        bool old = GUI.enabled;
 
-        bool wasEnabled = GUI.enabled;
-        GUI.enabled = enabled;
-        bool clicked = GUI.Button(rect, GUIContent.none, menuButtonStyle);
-        GUI.enabled = wasEnabled;
+        bool active =
+            old && available && !isTransitioning;
 
-        Text(rect, caption, 20, enabled ? (hover || selected ? Gold : Ink) : Muted,
-            true, TextAnchor.MiddleCenter);
-        return enabled && clicked;
+        bool hover =
+            active &&
+            rect.Contains(Event.current.mousePosition);
+
+        bool pressed =
+            hover && GUIUtility.hotControl != 0;
+
+        // 应用统一的UI美术风格
+        CrimsonUITheme.DrawButton(
+            rect,
+            active,
+            hover,
+            pressed,
+            selected
+        );
+
+        GUI.enabled = active;
+
+        bool clicked = GUI.Button(
+            rect,
+            GUIContent.none,
+            menuButtonStyle
+        );
+
+        GUI.enabled = old;
+
+        Text(
+            rect,
+            caption,
+            20,
+            active ? Ink : Muted,
+            true,
+            TextAnchor.MiddleCenter
+        );
+
+        return active && clicked;
     }
 
     private void DrawBackground()
@@ -327,7 +376,18 @@ public class MainMenuUI : MonoBehaviour
 
     private void DrawMainMenu()
     {
-        Fill(new Rect(25, 25, 535, 670), new Color(0.04f, 0.04f, 0.06f, 0.78f));
+        Rect menuPanel =
+            new Rect(25, 25, 535, 670);
+
+        Fill(
+            menuPanel,
+            new Color32(19, 19, 21, 225)
+        );
+
+        CrimsonUITheme.DrawFrame(
+            menuPanel,
+            Gold
+        );
 
         Text(new Rect(90, 72, 460, 28), "DARK FANTASY ACTION RPG", 17, Muted);
         Text(new Rect(87, 111, 460, 78), "CRIMSON ECHO", 49, Gold, true);
@@ -353,7 +413,18 @@ public class MainMenuUI : MonoBehaviour
 
     private void DrawSaveSelection(bool creatingNewGame)
     {
-        Fill(new Rect(48, 40, 1184, 642), new Color(0.05f, 0.05f, 0.08f, 0.90f));
+        Rect savePanel =
+            new Rect(48, 40, 1184, 642);
+
+        Fill(
+            savePanel,
+            new Color32(19, 19, 21, 240)
+        );
+
+        CrimsonUITheme.DrawFrame(
+            savePanel,
+            Gold
+        );
         Text(new Rect(76, 53, 1128, 58),
             creatingNewGame ? "NEW GAME" : "SELECT SAVE", 39, Gold, true);
         Fill(new Rect(76, 112, 1128, 1), Gold);
@@ -397,8 +468,17 @@ public class MainMenuUI : MonoBehaviour
         bool occupied = occupiedSlots[slot - 1];
         bool active = data != null && slot == SaveSystem.ActiveSlot;
 
-        Fill(rect, Panel);
-        Fill(new Rect(rect.x, rect.y, 4, rect.height), active ? Gold : Muted);
+        Fill(
+            rect,
+            active
+                ? new Color32(43, 35, 32, 255)
+                : Panel
+        );
+
+        CrimsonUITheme.DrawFrame(
+            rect,
+            active ? Gold : Muted
+        );
         Text(new Rect(rect.x + 22, rect.y + 8, 650, 32),
             $"SAVE SLOT {slot:D2}", 21, active ? Gold : Ink, true);
 
@@ -487,12 +567,16 @@ public class MainMenuUI : MonoBehaviour
             new Rect(340, 175, 600, 370);
 
         // 外边框
-        Fill(panel, Gold);
-
-        // 内部背景
+        // 确认窗口背景
         Fill(
-            new Rect(342, 177, 596, 366),
+            panel,
             new Color32(25, 25, 27, 255)
+        );
+
+        // 统一金属边框
+        CrimsonUITheme.DrawFrame(
+            panel,
+            Gold
         );
 
         Color warningColor =

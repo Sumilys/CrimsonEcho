@@ -152,6 +152,42 @@ PrefabInstance:
       propertyPath: retreatTriggerDistance
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackRange
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackDamage
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: warningColor.b
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: warningColor.g
+      value: 0.7490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: warningColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: windupDuration
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: recoveryDuration
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: areaObstacleLayer.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7327987640648847132, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

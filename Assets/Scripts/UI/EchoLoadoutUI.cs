@@ -162,7 +162,22 @@ public class EchoLoadoutUI : MonoBehaviour
         // 避免遮挡后续创建的残响选择弹窗
         panel.SetAsFirstSibling();
 
-        AddImage(panel, panelColor);
+        Image panelImage =
+    AddImage(panel, panelColor);
+
+        // 添加统一的暗金属边框
+        Outline panelOutline =
+            panel.gameObject.AddComponent<Outline>();
+
+        panelOutline.effectColor =
+            new Color32(
+                192, 164, 119, 255
+            );
+
+        panelOutline.effectDistance =
+            new Vector2(2f, -2f);
+
+        panelOutline.useGraphicAlpha = false;
 
         // 创建标题
         CreateText(
@@ -309,7 +324,7 @@ public class EchoLoadoutUI : MonoBehaviour
 
         slot.nameText.enableAutoSizing = true;
 
-        slot.nameText.fontSizeMin = 9f;
+        slot.nameText.fontSizeMin = 11f;
         slot.nameText.fontSizeMax = 13f;
 
 

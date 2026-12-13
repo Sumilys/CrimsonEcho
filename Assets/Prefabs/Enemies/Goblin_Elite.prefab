@@ -96,6 +96,22 @@ PrefabInstance:
       propertyPath: avoidanceLookAhead
       value: 0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackRange
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: attackDamage
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: windupDuration
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138250004547871446, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
+      propertyPath: recoveryDuration
+      value: 1.1
+      objectReference: {fileID: 0}
     - target: {fileID: 7327987640648847132, guid: 2ac401e1892582849b8979b5d4f26178, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

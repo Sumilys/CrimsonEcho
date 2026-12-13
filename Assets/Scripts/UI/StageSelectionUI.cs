@@ -13,6 +13,22 @@ public class StageSelectionUI : MonoBehaviour
     [SerializeField] private Texture2D mapBackground;
     [SerializeField] private StageArtwork[] stageArtworks;
 
+    [Header("Map Node Positions")]
+
+    [SerializeField]
+    private StageNodePosition[] stageNodePositions;
+
+    // 单独配置每个关卡在地图上的位置
+    [Serializable]
+    private class StageNodePosition
+    {
+        public StageDefinition stage;
+
+        // 使用0到1之间的地图相对坐标
+        public Vector2 position =
+            new Vector2(0.5f, 0.5f);
+    }
+
     // 通过已有的 StageDefinition 绑定关卡预览图
     [Serializable]
     private class StageArtwork
@@ -35,14 +51,30 @@ public class StageSelectionUI : MonoBehaviour
     private const int NodesPerPage = 6;
     private Vector2 descriptionScroll;
 
-    private static readonly Color Background = new Color32(16, 16, 22, 255);
-    private static readonly Color Panel = new Color32(29, 27, 35, 255);
-    private static readonly Color Gold = new Color32(199, 166, 117, 255);
-    private static readonly Color Crimson = new Color32(120, 49, 63, 255);
-    private static readonly Color Ink = new Color32(229, 223, 213, 255);
-    private static readonly Color Muted = new Color32(147, 141, 146, 255);
-    private static readonly Color Green = new Color32(139, 166, 126, 255);
+    private static readonly Color Background =
+    new Color32(19, 19, 21, 255);
+
+    private static readonly Color Panel =
+        new Color32(29, 28, 30, 255);
+
+    private static readonly Color Gold =
+        new Color32(192, 164, 119, 255);
+
+    private static readonly Color Crimson =
+        new Color32(107, 49, 56, 255);
+
+    private static readonly Color Ink =
+        new Color32(224, 213, 194, 255);
+
+    private static readonly Color Muted =
+        new Color32(128, 124, 119, 255);
+
+    private static readonly Color Green =
+        new Color32(139, 166, 126, 255);
     private GUIStyle labelStyle;
+    [Header("UI Font")]
+    [SerializeField]
+    private Font pixelFont;
     private GUIStyle buttonStyle;
 
     private void Start()
@@ -238,6 +270,10 @@ public class StageSelectionUI : MonoBehaviour
             if (labelStyle == null)
             {
                 labelStyle = new GUIStyle(GUI.skin.label);
+                if (pixelFont != null)
+                {
+                    labelStyle.font = pixelFont;
+                }
                 labelStyle.clipping = TextClipping.Clip;
                 buttonStyle = new GUIStyle(GUIStyle.none);
             }
@@ -287,6 +323,9 @@ public class StageSelectionUI : MonoBehaviour
 
     private void Frame(Rect rect, Color color)
     {
+        // 使用统一的暗金属像素边框
+        CrimsonUITheme.DrawFrame(rect, color);
+
         Fill(new Rect(rect.x, rect.y, rect.width, 1), color);
         Fill(new Rect(rect.x, rect.yMax - 1, rect.width, 1), color);
         Fill(new Rect(rect.x, rect.y, 1, rect.height), color);
@@ -304,18 +343,53 @@ public class StageSelectionUI : MonoBehaviour
         GUI.Label(rect, value, labelStyle);
     }
 
-    private bool Button(Rect rect, string caption, bool available, bool accent = false)
+    private bool Button(
+    Rect rect,
+    string caption,
+    bool available,
+    bool accent = false)
     {
-        bool enabled = available && !isTransitioning;
-        bool hover = enabled && rect.Contains(Event.current.mousePosition);
-        Fill(rect, enabled && (hover || accent) ? Crimson : Panel);
-        Frame(rect, enabled ? Gold : Muted);
         bool old = GUI.enabled;
-        GUI.enabled = enabled;
-        bool clicked = GUI.Button(rect, GUIContent.none, buttonStyle);
+
+        bool active =
+            old && available && !isTransitioning;
+
+        bool hover =
+            active &&
+            rect.Contains(Event.current.mousePosition);
+
+        bool pressed =
+            hover && GUIUtility.hotControl != 0;
+
+        // 使用统一按钮美术样式
+        CrimsonUITheme.DrawButton(
+            rect,
+            active,
+            hover,
+            pressed,
+            accent
+        );
+
+        GUI.enabled = active;
+
+        bool clicked = GUI.Button(
+            rect,
+            GUIContent.none,
+            buttonStyle
+        );
+
         GUI.enabled = old;
-        Text(rect, caption, 18, enabled ? Ink : Muted, true, TextAnchor.MiddleCenter);
-        return clicked && enabled;
+
+        Text(
+            rect,
+            caption,
+            18,
+            active ? Ink : Muted,
+            true,
+            TextAnchor.MiddleCenter
+        );
+
+        return active && clicked;
     }
 
     private void DrawMap()
@@ -338,7 +412,7 @@ public class StageSelectionUI : MonoBehaviour
         if (mapBackground != null)
         {
             GUI.DrawTexture(map, mapBackground, ScaleMode.ScaleAndCrop);
-            Fill(map, new Color(0.03f, 0.03f, 0.04f, 0.35f));
+            Fill(map, new Color(0.03f, 0.03f, 0.04f, 0.18f));
         }
         Frame(map, new Color32(101, 91, 72, 255));
 
@@ -367,52 +441,339 @@ public class StageSelectionUI : MonoBehaviour
 
     private Vector2 NodePosition(int index)
     {
-        int row = index / 3;
-        int column = index % 3;
-        if (row == 1) column = 2 - column;
-        return new Vector2(185 + 250 * column, 260 + 190 * row);
-    }
+        // 当前页面实际对应的关卡
+        int stageIndex =
+            mapPage * NodesPerPage + index;
 
-    private void DrawLine(Vector2 a, Vector2 b, Color color)
-    {
-        // 只绘制虚线视觉连接，不影响任何关卡逻辑
-        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b) / 15f));
-        for (int i = 0; i <= steps; i++)
+        if (stageIndex >= 0 &&
+            stageIndex < chapterStages.Count &&
+            stageNodePositions != null)
         {
-            Vector2 p = Vector2.Lerp(a, b, i / (float)steps);
-            Fill(new Rect(p.x - 3, p.y - 2, 6, 4), color);
+            StageDefinition stage =
+                chapterStages[stageIndex];
+
+            foreach (StageNodePosition entry
+                in stageNodePositions)
+            {
+                if (entry == null ||
+                    entry.stage != stage)
+                {
+                    continue;
+                }
+
+                // 将相对坐标转换为地图UI坐标
+                return new Vector2(
+                    Mathf.Lerp(
+                        130f,
+                        745f,
+                        Mathf.Clamp01(entry.position.x)
+                    ),
+                    Mathf.Lerp(
+                        205f,
+                        485f,
+                        Mathf.Clamp01(entry.position.y)
+                    )
+                );
+            }
+        }
+
+        // 未配置位置的关卡采用默认路线
+        switch (index)
+        {
+            case 0:
+                return new Vector2(165f, 340f);
+
+            case 1:
+                return new Vector2(395f, 230f);
+
+            case 2:
+                return new Vector2(680f, 340f);
+
+            case 3:
+                return new Vector2(680f, 475f);
+
+            case 4:
+                return new Vector2(395f, 430f);
+
+            case 5:
+                return new Vector2(165f, 475f);
+
+            default:
+                return new Vector2(395f, 340f);
         }
     }
 
-    private void DrawNode(StageDefinition stage, Vector2 center)
+    private void DrawLine(
+    Vector2 a,
+    Vector2 b,
+    Color color)
     {
-        bool unlocked = StageUnlockCalculator.IsUnlocked(stage, campaignProgress);
-        bool cleared = campaignProgress.IsCleared(stage.stageId);
-        bool selected = selectedStage == stage;
-        Color edge = selected ? Gold : cleared ? Green : unlocked ? Gold : Muted;
+        // 使用曲线路径连接关卡节点
+        Vector2 control =
+            (a + b) * 0.5f;
 
-        Rect card = new Rect(center.x - 100, center.y - 56, 200, 112);
-        bool hover = !isTransitioning && card.Contains(Event.current.mousePosition);
-        Fill(card, selected || hover ? Crimson : Background);
-        Frame(card, edge);
-        if (selected) Fill(new Rect(card.x, card.y, 4, card.height), Gold);
+        control.y += 35f;
 
+        int steps = Mathf.Max(
+            4,
+            Mathf.CeilToInt(
+                Vector2.Distance(a, b) / 12f
+            )
+        );
+
+        for (int i = 0; i <= steps; i++)
+        {
+            float t = i / (float)steps;
+            float u = 1f - t;
+
+            Vector2 p =
+                u * u * a +
+                2f * u * t * control +
+                t * t * b;
+
+            // 路线阴影
+            Fill(
+                new Rect(
+                    p.x - 3f,
+                    p.y - 2f,
+                    7f,
+                    6f
+                ),
+                new Color32(15, 15, 16, 160)
+            );
+
+            // 暗金色路线
+            Fill(
+                new Rect(
+                    p.x - 2f,
+                    p.y - 1f,
+                    5f,
+                    3f
+                ),
+                color
+            );
+        }
+    }
+
+    private void DrawNode(
+    StageDefinition stage,
+    Vector2 center)
+    {
+        bool unlocked =
+            StageUnlockCalculator.IsUnlocked(
+                stage,
+                campaignProgress
+            );
+
+        bool cleared =
+            campaignProgress.IsCleared(
+                stage.stageId
+            );
+
+        bool selected =
+            selectedStage == stage;
+
+        // 节点主体及名称区域
+        Rect node = new Rect(
+            center.x - 30f,
+            center.y - 30f,
+            60f,
+            60f
+        );
+
+        Rect nameRect = new Rect(
+            center.x - 76f,
+            center.y + 38f,
+            152f,
+            30f
+        );
+
+        Rect hitRect = Rect.MinMaxRect(
+            nameRect.xMin,
+            node.yMin,
+            nameRect.xMax,
+            nameRect.yMax
+        );
+
+        bool hover =
+            !isTransitioning &&
+            hitRect.Contains(
+                Event.current.mousePosition
+            );
+
+        // 根据关卡状态选择颜色
+        Color edge = selected
+            ? Gold
+            : cleared
+                ? Green
+                : unlocked
+                    ? Gold
+                    : Muted;
+
+        Color body = selected
+            ? Crimson
+            : cleared
+                ? new Color32(42, 63, 48, 255)
+                : unlocked
+                    ? new Color32(57, 48, 35, 255)
+                    : new Color32(32, 32, 34, 255);
+
+        if (hover)
+        {
+            body = Color.Lerp(
+                body,
+                Gold,
+                0.15f
+            );
+        }
+
+        // 选中节点外围高亮
+        if (selected || hover)
+        {
+            Frame(
+                new Rect(
+                    node.x - 5f,
+                    node.y - 5f,
+                    node.width + 10f,
+                    node.height + 10f
+                ),
+                new Color(
+                    Gold.r,
+                    Gold.g,
+                    Gold.b,
+                    0.55f
+                )
+            );
+        }
+
+        // 节点阴影
+        Fill(
+            new Rect(
+                node.x + 3f,
+                node.y + 5f,
+                node.width,
+                node.height
+            ),
+            new Color32(10, 10, 12, 150)
+        );
+
+        // 绘制切角式节点主体
+        const int corner = 9;
+
+        Fill(
+            new Rect(
+                node.x + corner,
+                node.y,
+                node.width - corner * 2,
+                node.height
+            ),
+            edge
+        );
+
+        Fill(
+            new Rect(
+                node.x,
+                node.y + corner,
+                node.width,
+                node.height - corner * 2
+            ),
+            edge
+        );
+
+        Fill(
+            new Rect(
+                node.x + corner,
+                node.y + 3f,
+                node.width - corner * 2,
+                node.height - 6f
+            ),
+            body
+        );
+
+        Fill(
+            new Rect(
+                node.x + 3f,
+                node.y + corner,
+                node.width - 6f,
+                node.height - corner * 2
+            ),
+            body
+        );
+
+        // 关卡编号
+        Text(
+            new Rect(
+                node.x,
+                node.y + 5f,
+                node.width,
+                26f
+            ),
+            $"{stage.chapterNumber:D2}-" +
+            $"{stage.stageNumber:D2}",
+            17,
+            unlocked ? Ink : Muted,
+            true,
+            TextAnchor.MiddleCenter
+        );
+
+        // 节点状态
+        string stateMarker = cleared
+            ? "CLEAR"
+            : unlocked
+                ? "OPEN"
+                : "LOCKED";
+
+        Text(
+            new Rect(
+                node.x,
+                node.y + 31f,
+                node.width,
+                21f
+            ),
+            stateMarker,
+            10,
+            edge,
+            true,
+            TextAnchor.MiddleCenter
+        );
+
+        // 关卡名称底板
+        Fill(
+            nameRect,
+            new Color32(19, 19, 21, 235)
+        );
+
+        Frame(nameRect, edge);
+
+        Text(
+            nameRect,
+            stage.stageName,
+            14,
+            unlocked ? Ink : Muted,
+            false,
+            TextAnchor.MiddleCenter
+        );
+
+        // 保留原来的关卡点击逻辑
         bool old = GUI.enabled;
-        GUI.enabled = !isTransitioning;
-        bool clicked = GUI.Button(card, GUIContent.none, buttonStyle);
+
+        GUI.enabled =
+            old && !isTransitioning;
+
+        bool clicked = GUI.Button(
+            hitRect,
+            GUIContent.none,
+            buttonStyle
+        );
+
         GUI.enabled = old;
 
-        Text(new Rect(card.x + 5, card.y + 4, 190, 35),
-            $"{stage.chapterNumber:D2}-{stage.stageNumber:D2}", 24, edge,
-            true, TextAnchor.MiddleCenter);
-        Text(new Rect(card.x + 5, card.y + 43, 190, 27),
-            stage.stageName, 16, unlocked ? Ink : Muted,
-            false, TextAnchor.MiddleCenter);
-        Text(new Rect(card.x + 5, card.y + 75, 190, 28),
-            cleared ? "CLEARED" : unlocked ? "AVAILABLE" : "LOCKED",
-            15, edge, true, TextAnchor.MiddleCenter);
-
-        if (clicked && !isTransitioning) InspectStage(stage);
+        if (clicked &&
+            old &&
+            !isTransitioning)
+        {
+            InspectStage(stage);
+        }
     }
 
     private Texture2D GetArtwork(StageDefinition stage)

@@ -16,7 +16,12 @@ MonoBehaviour:
   chapterNumber: 1
   stageNumber: 1
   stageName: Border Outpost
-  description: 
+  description: 'A frontier outpost guarding the northern pass.
+
+    Clear the occupied
+    camp, breach the inner gate,
+
+    and eliminate the remaining hostile forces.'
   recommendedLevel: 1
   battleSceneName: Stage_01
   initiallyUnlocked: 1

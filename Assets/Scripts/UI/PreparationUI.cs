@@ -380,12 +380,23 @@ public class PreparationUI : MonoBehaviour
         [TextArea] public string effectDescription;
     }
 
-    private static readonly Color Background = new Color32(25, 25, 27, 255);
-    private static readonly Color Panel = new Color32(32, 30, 32, 255);
-    private static readonly Color Gold = new Color32(164, 138, 105, 255);
-    private static readonly Color Ink = new Color32(214, 195, 161, 255);
-    private static readonly Color Crimson = new Color32(102, 50, 56, 255);
-    private static readonly Color Muted = new Color32(147, 141, 132, 255);
+    private static readonly Color Background =
+    CrimsonUITheme.Background;
+
+    private static readonly Color Panel =
+        CrimsonUITheme.Panel;
+
+    private static readonly Color Gold =
+        CrimsonUITheme.Gold;
+
+    private static readonly Color Ink =
+        CrimsonUITheme.Ink;
+
+    private static readonly Color Crimson =
+        CrimsonUITheme.Crimson;
+
+    private static readonly Color Muted =
+        CrimsonUITheme.Muted;
     private static readonly Color Green = new Color32(139, 166, 126, 255);
     private GUIStyle label;
     private GUIStyle invisibleButton;
@@ -464,22 +475,25 @@ public class PreparationUI : MonoBehaviour
     }
 
     // 像素切角边框；正式纹理可通过 Inspector 更换
-    private void Frame(Rect r, Color color, Texture2D texture = null)
+    private void Frame(
+    Rect r,
+    Color color,
+    Texture2D texture = null
+)
     {
+        // 保留未来使用自定义边框纹理的能力
         if (texture != null)
         {
-            GUI.DrawTexture(r, texture, ScaleMode.StretchToFill);
+            GUI.DrawTexture(
+                r,
+                texture,
+                ScaleMode.StretchToFill
+            );
+
             return;
         }
-        const float corner = 3;
-        Fill(new Rect(r.x + corner, r.y, r.width - corner * 2, 2), color);
-        Fill(new Rect(r.x + corner, r.yMax - 2, r.width - corner * 2, 2), color);
-        Fill(new Rect(r.x, r.y + corner, 2, r.height - corner * 2), color);
-        Fill(new Rect(r.xMax - 2, r.y + corner, 2, r.height - corner * 2), color);
-        Fill(new Rect(r.x + 2, r.y + 2, 2, 2), color);
-        Fill(new Rect(r.xMax - 4, r.y + 2, 2, 2), color);
-        Fill(new Rect(r.x + 2, r.yMax - 4, 2, 2), color);
-        Fill(new Rect(r.xMax - 4, r.yMax - 4, 2, 2), color);
+
+        CrimsonUITheme.DrawFrame(r, color);
     }
 
     private void Text(Rect r, string value, int size, Color color, bool bold = false,
@@ -494,18 +508,55 @@ public class PreparationUI : MonoBehaviour
         GUI.Label(r, value ?? "", label);
     }
 
-    private bool Button(Rect r, string caption, bool available = true,
-        bool accent = false, int size = 18)
+    private bool Button(
+    Rect r,
+    string caption,
+    bool available = true,
+    bool accent = false,
+    int size = 18
+)
     {
         bool old = GUI.enabled;
-        bool active = old && available && !isTransitioning;
-        bool hover = active && r.Contains(Event.current.mousePosition);
-        Fill(r, active && (accent || hover) ? Crimson : Panel);
-        Frame(r, active ? Gold : Muted, buttonFrame);
+
+        bool active =
+            old && available && !isTransitioning;
+
+        bool hover =
+            active &&
+            r.Contains(Event.current.mousePosition);
+
+        bool pressed =
+            hover &&
+            GUIUtility.hotControl != 0;
+
+        // 使用新的统一按钮美术
+        CrimsonUITheme.DrawButton(
+            r,
+            active,
+            hover,
+            pressed,
+            accent
+        );
+
         GUI.enabled = active;
-        bool clicked = GUI.Button(r, GUIContent.none, invisibleButton);
+
+        bool clicked = GUI.Button(
+            r,
+            GUIContent.none,
+            invisibleButton
+        );
+
         GUI.enabled = old;
-        Text(r, caption, size, active ? Ink : Muted, true, TextAnchor.MiddleCenter);
+
+        Text(
+            r,
+            caption,
+            size,
+            active ? Ink : Muted,
+            true,
+            TextAnchor.MiddleCenter
+        );
+
         return active && clicked;
     }
 
