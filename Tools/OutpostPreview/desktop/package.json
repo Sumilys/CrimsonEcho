@@ -1,0 +1,8 @@
+{
+  "name": "crimsonecho",
+  "productName": "CrimsonEcho",
+  "version": "0.9.5",
+  "description": "绯月回响 · 第一章 暮钟之下",
+  "main": "main.cjs",
+  "private": true
+}

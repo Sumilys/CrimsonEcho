@@ -1,0 +1,18 @@
+绯月回响    第一章 · 暮钟之下    B9.5
+Windows x64 离线试玩
+
+将整个压缩包解压到普通文件夹，双击 CrimsonEcho.exe。请保留同目录下的运行文件和 resources 文件夹。
+不需要安装 Unity、浏览器或 Node.js。F11 切换全屏，Alt + F4 退出。
+本次试玩未做数字签名。请从 Sumilys/CrimsonEcho 的 GitHub Releases 下载，并核对 SHA-256。
+
+WASD 移动    鼠标瞄准    左键按住普攻    右键主动    空格闪避
+M 战场地图    Esc 暂停或返回    N 切换声音    K 残响图鉴
+
+从「新的旅程」开始五节冒险。每次关前整备会恢复生命与魔力。
+战士、弓箭手转职后会替换右键。法师达到 12 级时可按装备顺序使用 Q 和右键两种法术。
+想快速试转职，请选「钟庭试演」并选择职业，按 T 试装。用左右键选路线，E 搭配，F 确认，Enter 出战。
+演练不会修改旅程或解锁图鉴。进度保存在当前 Windows 用户的 %APPDATA%\CrimsonEcho 下，与浏览器版本分开。
+游戏设置中可以分别调整背景音乐、界面音效、战斗音效和剧情钟声。
+
+音乐《暮钟未答》《行前短歇》为本次试玩制作，使用 OpenAI Sound 生成并混音。
+桌面运行环境 Electron 的许可见 LICENSE 和 LICENSES.chromium.html。
