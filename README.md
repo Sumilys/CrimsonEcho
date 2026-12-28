@@ -36,13 +36,13 @@
 
 | 起始职业 | 第一条路线 | 第二条路线 |
 | --- | --- | --- |
-| 战士 Warrior | **魔剑士** · 魔刃解放强化横斩与剑气 | **狂战士** · 狂血沸腾期间暂停失血，命中横斩可额外吸血 |
+| 战士 Warrior | **魔剑士** · 魔刃解放强化横斩与剑气 | **狂战士** · 狂血沸腾期间暂停失血，横斩命中可额外吸血 |
 | 弓箭手 Archer | **风行者** · 风行箭舞让你全速移动、连续射击 | **逐星猎手** · 蓄力射出贯星一矢，对已标记的猎物伤害更高 |
 | 法师 Mage | **咒术师** · 以腐朽和迟暮削弱敌人 | **元素使** · 交替使用火球与寒霜，配合元素共鸣引发热裂 |
 
 在关前整备时，达到 **12 级**、装备同一路线至少 **2 个不同系列**的残响、契合度达到 **4 点**，即可确认转职。战士和弓箭手的右键随转职替换。法师 12 级起可同时装备两种主动法术，依次分配到 `Q` 和右键。
 
-本章有 **55 个按阶计数的残响条目**。图鉴只展示旅途中已解锁的条目。想看某枚残响怎么触发，把鼠标移到整备页的图标上即可。
+本章有 **29 个残响系列，按阶展开共 55 条**。图鉴只展示旅途中已解锁的条目。想看某枚残响怎么触发，把鼠标移到整备页的图标上即可。
 
 ## 键鼠操作 · Controls
 
@@ -67,6 +67,7 @@
 | --- | --- |
 | [B9.5.1 发行源码](https://github.com/Sumilys/CrimsonEcho/tree/demo-b9.5.1/Tools/OutpostPreview) · [本地构建](https://github.com/Sumilys/CrimsonEcho/blob/demo-b9.5.1/Tools/OutpostPreview/Windows.md) | Canvas 战斗、离线资源和 Electron 桌面程序。复现公开试玩时使用标签 `demo-b9.5.1`。 |
 | [Unity 工程](https://github.com/Sumilys/CrimsonEcho/tree/main/Assets) | `main` 保留 Unity 6.3 LTS / C# 工程，使用 Unity Hub 打开项目后从 `MainMenu` 场景进入。 |
+| [游戏设计 GDD](docs/GameDesign.md) · [技术设计 TDD](docs/TechnicalDesign.md) · [数值表](docs/Balance.md) | 查看五节旅程、六条转职路线、残响明细和构建步骤。 |
 | [版本记录](CHANGELOG.md) · [早期工程说明](https://github.com/Sumilys/CrimsonEcho/blob/1ce1fd91a1bdc2f0cea8075fa9e3e587b82f6cef/README.md) | 查阅第一章试玩与早期 Unity 里程碑。 |
 
 *The Windows release uses an offline Canvas build packaged with Electron. The main branch contains the Unity project. Use the release tag to reproduce the downloadable demo.*
