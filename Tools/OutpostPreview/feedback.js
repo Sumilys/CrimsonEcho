@@ -5,6 +5,7 @@ function toggleSound(){
  if(enabled){
   if(trip?.scene)stopCourtMix(trip.scene);
   for(const voice of voices)voice.stop();
+  selectionVoice=null;
   enabled=false;syncScore();return
  }
  if(!window.AudioContext)return;
@@ -42,7 +43,8 @@ function cue(name,gain=.22,at=null,speed=1){
  const important=name==='Hurt'||name==='Guard'||name==='BellWave'||name==='Crush';
  if(voices.size>=(important?16:12))return;
  const now=audio.currentTime;
- const fixed=name==='BellWave'||name==='WatchReply'||name==='Chime'||name==='Hex'||name==='Gate';
+ const selection=classCues.includes(name);
+ const fixed=selection||name==='BellWave'||name==='WatchReply'||name==='Chime'||name==='Hex'||name==='Gate';
  // Avoid a burst of identical hits from a multi-target spell or a group
  // volley. Only playback varies. Never consume simulation randomness here.
  if(!fixed&&now-(lastCue[name]??-1)<.023)return;
@@ -56,11 +58,18 @@ function cue(name,gain=.22,at=null,speed=1){
  if(sound.playbackRate)sound.playbackRate.value=speed*(fixed?1:voicePattern[count%voicePattern.length]);
  volume.gain.value=cueLevel(name)*gain*range*(fixed?1:1.32);
  sound.connect(volume);
- if(pan){
+ // Give the menu its own dry path, without combat compressor makeup gain.
+ if(selection){
+  volume.connect(audio.destination);
+  selectionVoice={sound,volume,at:now}
+ }else if(pan){
   pan.pan.value=clamp(dx*.088,-.7,.7);
   volume.connect(pan);pan.connect(battleOutput())
  }else volume.connect(battleOutput());
- sound.onended=()=>{voices.delete(sound);pan?.disconnect();volume.disconnect();sound.disconnect()};
+ sound.onended=()=>{
+  if(selectionVoice?.sound===sound)selectionVoice=null;
+  voices.delete(sound);pan?.disconnect();volume.disconnect();sound.disconnect()
+ };
  sound.start();voices.add(sound);
  return sound
 }

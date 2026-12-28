@@ -29,7 +29,7 @@ foreach($file in @('package.json','main.cjs')){
 }
 Copy-Item -LiteralPath $Page -Destination (Join-Path $dest 'game.html')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Play.txt') -Destination $root
-$zip=Join-Path $dir 'CrimsonEcho-B9.5-Windows-x64.zip'
+$zip=Join-Path $dir 'CrimsonEcho-B9.5.1-Windows-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($root,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 $sha=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText("$zip.sha256","$sha  $(Split-Path -Leaf $zip)" + [Environment]::NewLine,[Text.Encoding]::ASCII)

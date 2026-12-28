@@ -1,6 +1,8 @@
-# 绯月回响 · 暮钟之下 | B9.5
+# 绯月回响 · 暮钟之下 | B9.5.1
 
-[下载 Windows x64 离线试玩包](https://github.com/Sumilys/CrimsonEcho/releases/download/demo-b9.5/CrimsonEcho-B9.5-Windows-x64.zip)
+[下载 Windows x64 离线试玩包](https://github.com/Sumilys/CrimsonEcho/releases/download/demo-b9.5.1/CrimsonEcho-B9.5.1-Windows-x64.zip)
+
+B9.5.1 调低并缩短了三种选职音效。快速切换时会淡出上一声，重复选择当前职业保持安静。背景音乐和战斗音量保持不变。游戏内仍显示 B9.5。
 
 解压全部文件后运行 `CrimsonEcho/CrimsonEcho.exe`。请保留压缩包内的目录结构。程序内置桌面运行环境，无须安装 Unity、Node.js 或浏览器。本次预览未做数字签名，建议在 Releases 查看并核对 SHA-256。
 
@@ -20,6 +22,7 @@
 ```powershell
 node Tools/OutpostPreview/chapter-build.cjs game.html
 node Tools/OutpostPreview/techniques.test.cjs game.html
+node Tools/OutpostPreview/selection-sound.test.cjs game.html
 node Tools/OutpostPreview/vocations.test.cjs game.html
 node Tools/OutpostPreview/journey.test.cjs game.html
 node Tools/OutpostPreview/court.test.cjs game.html

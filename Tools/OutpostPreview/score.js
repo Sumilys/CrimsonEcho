@@ -9,9 +9,23 @@ function readLevels(saved){
 function mixLevel(id){
  return (trip?.record?.levels?.[id]??channels.find(ch=>ch[0]===id)[2])/100
 }
-const chooseCue=i=>cue(['Harness','Quiver','Folio'][i],.207);
+const classCues=['Harness','Quiver','Folio'];
+let selectionVoice=null;
+function chooseCue(i){
+ if(!enabled)return;
+ const now=audio.currentTime;
+ if(selectionVoice){
+  const {sound,volume,at}=selectionVoice;
+  if(now-at<.11)return;
+  volume.gain.setValueAtTime(volume.gain.value,now);
+  volume.gain.linearRampToValueAtTime(0,now+.012);
+  sound.stop(now+.014);
+  selectionVoice=null
+ }
+ if(mixLevel('ui'))cue(classCues[i],.1)
+}
 const cueLevel=name=>mixLevel(['WatchReply','BellWave'].includes(name)?'scene':
- ['Harness','Quiver','Folio','Chime','Gate','Chain'].includes(name)?'ui':'combat');
+ classCues.includes(name)||['Chime','Gate','Chain'].includes(name)?'ui':'combat');
 function desiredScore(){
  if(!trip||!enabled||!scoreData||!focused||document.hidden||!mixLevel('music'))return '';
  const page=phase==='shelf'?trip.returnTo:phase;

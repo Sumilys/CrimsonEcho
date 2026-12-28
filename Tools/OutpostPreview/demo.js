@@ -344,7 +344,10 @@ function duel(k){
  unit.side=false;unit.x=-13.6;unit.y=0;
  foes=[unit];started=true;
 }
-function selectClass(i){selected=i;chooseCue(i)}
+function selectClass(i){
+ if(i===selected)return;
+ selected=i;chooseCue(i)
+}
 function enterStage(){reset();cue('Gate',.11);render()}
 function changeMode(){
  if(practice>=3){roundB=roundB===4?3:4;spar(practice);return}

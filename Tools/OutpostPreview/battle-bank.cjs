@@ -76,23 +76,25 @@ function build(name,length,design,space=.13){
  bank[name]=encode(out)
 }
 
-// Close, damped material cues for the three silhouettes, kept separate from
-// reward chimes and combat impacts. No pitched UI confirmation tone.
-build('Harness',.68,({metal,blow,band,grit})=>{
- band(0,520,1.1,.47,.052,.046,190);grit(.026,.092,34,.19,1270);
- metal(.086,574,.26,.067);blow(.105,.7,162);
- band(.158,2000,1.7,.27,.048,.049,810);metal(.219,820,.23,.115);blow(.214,.47,186)
-},.08);
-build('Quiver',.57,({band,blow,grit})=>{
- band(0,630,1.25,.62,.041,.074,334);grit(.017,.127,52,.17,2301);
- band(.039,171,6,.41,.082,.043,337);band(.133,316,22,.3,.006,.061,218);
- blow(.138,.48,247);grit(.136,.068,16,.18,1484)
-},.07);
-build('Folio',.79,({band,grit,sweep})=>{
- for(const at of [.002,.062,.099]){band(at,3410,.74,.28,.019,.028,624);grit(at,.043,25,.071,2756)}
- sweep(.04,.245,.43,472);band(.106,136,4.3,.56,.057,.125,88);
- band(.097,680,39,.153,.108,.106,522);band(.11,1402,31,.079,.078,.095,997)
-},.17);
+// One light movement per selection: a leather clasp, fletching, a turning page.
+// Leave the hard transients, bass impacts and ringing metal to combat.
+build('Harness',.22,({band})=>{
+ band(0,485,2,.61,.019,.024,280);
+ band(.014,980,4,.23,.022,.021,674);
+ band(.033,685,27,.34,.007,.025,619);
+ band(.035,1230,35,.11,.006,.017,1180)
+},.022);
+build('Quiver',.19,({band})=>{
+ band(0,1050,1.8,.37,.036,.021,542);
+ band(.008,460,6,.53,.032,.029,331);
+ band(.024,1730,2,.16,.031,.017,889)
+},.02);
+build('Folio',.25,({band})=>{
+ band(0,620,1.6,.48,.048,.036,312);
+ band(.013,1140,2.6,.31,.032,.026,590);
+ band(.024,1410,26,.12,.049,.032,1180);
+ band(.036,756,18,.18,.04,.037,649)
+},.038);
 build('Fury',.89,({blow,grit,band})=>{
  blow(0,.91,105);band(.025,138,2,.46,.137,.11,82);grit(.01,.12,31,.19,1261);
  blow(.203,.76,126);band(.17,440,2.3,.4,.055,.122,114)
