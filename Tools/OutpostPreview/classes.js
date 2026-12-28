@@ -325,7 +325,10 @@ function releaseBurst(){
 }
 function stepHero(dt){
  const oldRate=rate();
- for(const k of ['hit','dash','cd','recover','skillCD','buff','skillPose'])p[k]=p[k]<=dt+1e-9?0:p[k]-dt;
+ // The chapter has precise expiry at frame boundaries. Preserve the old
+ // level-one simulator's original clock so its fixed input replay is stable.
+ const expires=trip?dt+1e-9:dt;
+ for(const k of ['hit','dash','cd','recover','skillCD','buff','skillPose'])p[k]=p[k]<=expires?0:p[k]-dt;
  if(p.hasteUntil<=t)p.haste=0;
  if(p.mp<heroStats.maxMana&&!(p.noRegenUntil>t))p.mp=min(heroStats.maxMana,p.mp+heroStats.manaRegeneration*dt);
  slash=max(0,slash-dt)*oldRate/rate();
@@ -367,7 +370,7 @@ function stepHero(dt){
  if(p.cast){
   const star=drawingStar();
   if(star&&mouse)p.cut=aim;
-  p.cast=p.cast<=dt+1e-9?0:p.cast-dt;
+  p.cast=p.cast<=expires?0:p.cast-dt;
   if(!p.cast){if(star)fireStar();else releaseBurst()}
  }else if(!p.dash){
   if((held||buffer||artActive(arts.gale))&&!slash&&!p.recover&&!p.wind&&!skillQueue){
